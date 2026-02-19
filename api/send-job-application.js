@@ -45,8 +45,7 @@ export default async function handler(req, res) {
                 const response = await axios.get(resumeUrl, { responseType: 'arraybuffer' });
                 resumeAttachment = { filename: `${applicantName.replace(/\s+/g, '_')}_Resume.pdf`, content: Buffer.from(response.data), contentType: 'application/pdf' };
             } catch (e) {
-                // eslint-disable-next-line no-console
-                console.warn('Could not fetch resume:', e.message);
+                // eslint-disable-next-line no-empty
             }
         }
 
