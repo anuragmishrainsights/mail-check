@@ -44,7 +44,10 @@ export default async function handler(req, res) {
             try {
                 const response = await axios.get(resumeUrl, { responseType: 'arraybuffer' });
                 resumeAttachment = { filename: `${applicantName.replace(/\s+/g, '_')}_Resume.pdf`, content: Buffer.from(response.data), contentType: 'application/pdf' };
-            } catch (e) { console.warn('Could not fetch resume:', e.message); }
+            } catch (e) {
+                // eslint-disable-next-line no-console
+                console.warn('Could not fetch resume:', e.message);
+            }
         }
 
         const mailOptions = {
