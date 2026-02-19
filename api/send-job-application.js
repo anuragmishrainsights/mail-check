@@ -5,7 +5,7 @@ const createTransporter = () => {
     return nodemailer.createTransport({
         host: process.env.EMAIL_HOST || "smtp.gmail.com",
         port: parseInt(process.env.EMAIL_PORT || '587'),
-        secure: parseInt(process.env.EMAIL_PORT || '587') === 465,
+        secure: process.env.EMAIL_SECURE === 'true',
         auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
         tls: { rejectUnauthorized: false },
         connectionTimeout: 30000,
@@ -44,7 +44,10 @@ export default async function handler(req, res) {
             try {
                 const response = await axios.get(resumeUrl, { responseType: 'arraybuffer' });
                 resumeAttachment = { filename: `${applicantName.replace(/\s+/g, '_')}_Resume.pdf`, content: Buffer.from(response.data), contentType: 'application/pdf' };
-            } catch (e) { console.warn('Could not fetch resume:', e.message); }
+            } catch (e) {
+                // eslint-disable-next-line no-console
+                console.warn('Could not fetch resume:', e.message);
+            }
         }
 
         const mailOptions = {
