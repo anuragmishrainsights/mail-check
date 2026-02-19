@@ -23,7 +23,7 @@ const sendEmail = async (mailOptions) => {
         console.error('Failed to verify transporter:', error);
         throw new Error('Failed to verify email configuration.');
     }
-    const info = await transporter.sendMail({ from: process.env.EMAIL_USER, ...mailOptions });
+    const info = await transporter.sendMail(mailOptions);
     return { success: true, messageId: info.messageId };
 };
 
