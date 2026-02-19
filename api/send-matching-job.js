@@ -42,6 +42,7 @@ export default async function handler(req, res) {
       if (!sal) return null;
       if (typeof sal === 'string') return sal;
       if (sal.min && sal.max) return `${sal.currency || 'USD'} ${sal.min.toLocaleString()} - ${sal.max.toLocaleString()}`;
+      if (sal.min || sal.max) return `${sal.currency || 'USD'} ${sal.min ? sal.min.toLocaleString() : ''} - ${sal.max ? sal.max.toLocaleString() : ''}`;
       return null;
     };
 

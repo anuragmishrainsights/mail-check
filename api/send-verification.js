@@ -17,7 +17,12 @@ const verifyApiKey = (req) => req.headers['x-api-key'] === process.env.EMAIL_API
 
 const sendEmail = async (mailOptions) => {
     const transporter = createTransporter();
-    await transporter.verify();
+    try {
+        await transporter.verify();
+    } catch (error) {
+        console.error('Failed to verify transporter:', error);
+        throw new Error('Failed to verify email configuration.');
+    }
     const info = await transporter.sendMail({ from: process.env.EMAIL_USER, ...mailOptions });
     return { success: true, messageId: info.messageId };
 };
@@ -64,7 +69,6 @@ export default async function handler(req, res) {
         const result = await sendEmail(mailOptions);
         return res.status(200).json(result);
     } catch (error) {
-        console.error('Error:', error);
         return res.status(500).json({ error: error.message });
     }
 }
